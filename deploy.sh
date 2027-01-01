@@ -69,6 +69,11 @@ echo "ℹ︎ SLUG is $SLUG"
 
 # Allow setting custom version number in advanced workflows
 if [[ -z "$VERSION" ]]; then
+	if [[ "$GITHUB_REF" != refs/tags/* ]]; then
+		echo "::error::Cannot determine the plugin version from a non-tag ref. Select a tag when running the workflow or set VERSION explicitly."
+		exit 1
+	fi
+
 	VERSION="${GITHUB_REF#refs/tags/}"
 	VERSION="${VERSION#v}"
 fi
